@@ -14,7 +14,6 @@ export interface PrefabSelectionProps {
 // These establishes the binding with C# side.
 const NoAssetImage$ = bindValue<boolean>(mod.id, "NoAssetImage");
 const PrefabList$ = bindValue<PrefabEntry[]>(mod.id, "PrefabList");
-const ActivePrefabId$ = bindValue<number>(mod.id, "ActivePrefabId");
 const SelectedPrefabIds$ = bindValue<number[]>(mod.id, "SelectedPrefabIds");
 const CurrentCategory$ = bindValue<number>(mod.id, "CurrentCategory");
 const CurrentSubCategory$ = bindValue<number>(mod.id, "CurrentSubCategory");
@@ -29,7 +28,6 @@ const ViewStyle$ = bindValue<string>(mod.id, "ViewStyle", "GridWithText");
 export const PrefabSelectionComponent = (props: PrefabSelectionProps) => {
   // These get the value of the bindings. Without C# side game ui will crash. Or they will when we have bindings.
   const PrefabList = useValue(PrefabList$);
-  const ActivePrefabId = useValue(ActivePrefabId$);
   const SelectedPrefabIds = useValue(SelectedPrefabIds$);
   const CurrentCategory = useValue(CurrentCategory$);
   const CurrentSubCategory = useValue(CurrentSubCategory$);
@@ -145,9 +143,7 @@ export const PrefabSelectionComponent = (props: PrefabSelectionProps) => {
               key={prefab.id}
               prefab={prefab}
               selected={
-                SelectedPrefabIds && SelectedPrefabIds.length > 0
-                  ? SelectedPrefabIds.indexOf(prefab.id) !== -1
-                  : prefab.id == ActivePrefabId
+                !!SelectedPrefabIds && SelectedPrefabIds.indexOf(prefab.id) !== -1
               }
               showCategory={
                 CurrentSubCategory === -1 || CurrentCategory === 100
