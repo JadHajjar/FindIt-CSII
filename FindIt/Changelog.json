@@ -1,6 +1,19 @@
 [
   {
     "Stable": true,
+    "Version": "2.0.1",
+    "Date": "2026-12-02",
+    "ChangeGroups": [
+      {
+        "Name": "Changes",
+        "Changes": [
+          "Added the ability for mods to refresh the multi-selection list in Find It. Added by Morgan · Toverux."
+        ]
+      }
+    ]
+  },
+  {
+    "Stable": true,
     "Version": "2.0",
     "Date": "2026-10-21",
     "Tagline": "Custom Tags! And optimizations brought to you thanks to Morgan · Toverux.",
