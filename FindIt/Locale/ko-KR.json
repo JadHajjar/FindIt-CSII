@@ -118,6 +118,7 @@
   "Tooltip.LABEL[FindIt.Networks_Paths]": "인도들",
   "Tooltip.LABEL[FindIt.Networks_Stops]": "정거장들",
   "Tooltip.LABEL[FindIt.Networks_Pillars]": "다리 기둥들",
+  "Tooltip.LABEL[FindIt.Networks_Fences]": "울타리들",
   "Tooltip.LABEL[FindIt.Networks_Lanes]": "네트워크 라인 및 울타리들",
   "Tooltip.LABEL[FindIt.Trees_Trees]": "나무들",
   "Tooltip.LABEL[FindIt.Trees_Shrubs]": "덤블들",
