@@ -112,11 +112,11 @@ Full documentation and examples are available on the GitHub page.
   <Screenshot Value="Properties/Screenshot_07.jpg" />
   <Tag Value="Code Mod" />
   <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/find-it.1655827" />
-  <ModVersion Value="2.0.1" />
+  <ModVersion Value="2.0.2" />
   <GameVersion Value="1.7.*" />
   <ChangeLog>
 ## Changes
-* Added the ability for mods to refresh the multi-selection list in Find It. Added by Morgan · Toverux.
+* Added fences to the networks tab.
 </ChangeLog>
   <ExternalLink Type="discord" Url="https://discord.gg/E4k8ZEtRxd" />
   <ExternalLink Type="github" Url="https://github.com/JadHajjar/FindIt-CSII" />

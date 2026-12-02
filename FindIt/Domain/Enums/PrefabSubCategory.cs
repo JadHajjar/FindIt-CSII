@@ -78,6 +78,8 @@ namespace FindIt.Domain.Enums
 		Networks_Stops,
 		[CategoryIcon("coui://uil/Colored/Pillar.svg")]
 		Networks_Pillars,
+		[CategoryIcon("Media/Game/Icons/Fences/LowWoodenPicketFence.svg")]
+		Networks_Fences,
 
 		[Obsolete("Use PrefabCategory", true)]
 		Trees = PrefabCategory.Trees,

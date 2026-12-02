@@ -1,6 +1,19 @@
 [
   {
     "Stable": true,
+    "Version": "2.0.2",
+    "Date": "2026-12-02",
+    "ChangeGroups": [
+      {
+        "Name": "Changes",
+        "Changes": [
+          "Added fences to the networks tab."
+        ]
+      }
+    ]
+  },
+  {
+    "Stable": true,
     "Version": "2.0.1",
     "Date": "2026-12-02",
     "ChangeGroups": [
