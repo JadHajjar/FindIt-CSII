@@ -118,6 +118,7 @@
   "Tooltip.LABEL[FindIt.Networks_Paths]": "步行小路",
   "Tooltip.LABEL[FindIt.Networks_Stops]": "公交站",
   "Tooltip.LABEL[FindIt.Networks_Pillars]": "桥墩",
+  "Tooltip.LABEL[FindIt.Networks_Fences]": "栅栏",
   "Tooltip.LABEL[FindIt.Networks_Lanes]": "道路与栅栏",
   "Tooltip.LABEL[FindIt.Trees_Trees]": "树木",
   "Tooltip.LABEL[FindIt.Trees_Shrubs]": "灌木与灌木丛",
