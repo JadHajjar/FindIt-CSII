@@ -118,6 +118,7 @@
   "Tooltip.LABEL[FindIt.Networks_Paths]": "Paths",
   "Tooltip.LABEL[FindIt.Networks_Stops]": "Transit Stops",
   "Tooltip.LABEL[FindIt.Networks_Pillars]": "Bridge Pillars",
+  "Tooltip.LABEL[FindIt.Networks_Fences]": "Fences",
   "Tooltip.LABEL[FindIt.Networks_Lanes]": "Net Lanes & Fences",
   "Tooltip.LABEL[FindIt.Trees_Trees]": "Trees",
   "Tooltip.LABEL[FindIt.Trees_Shrubs]": "Shrubs & Bushes",
