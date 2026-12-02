@@ -17,14 +17,17 @@ namespace FindIt.Systems
 		// A tool opts into multi-selection by exposing these public instance methods,
 		// resolved by reflection (no cross-mod dependency):
 		//   void SelectPrefab(PrefabBase), void DeselectPrefab(PrefabBase), IEnumerable<PrefabBase> GetSelectedPrefabs()
+		// It may also have `event Action SelectedPrefabsChanged`.
 		private const string SelectMethodName = "SelectPrefab";
 		private const string DeselectMethodName = "DeselectPrefab";
 		private const string GetSelectedMethodName = "GetSelectedPrefabs";
+		private const string SelectionChangedEventName = "SelectedPrefabsChanged";
 
 		private ToolBaseSystem _multiSelectTool;
 		private MethodInfo _selectMethod;
 		private MethodInfo _deselectMethod;
 		private MethodInfo _getSelectedMethod;
+		private EventInfo _selectionChangedEvent;
 		private int _rangeAnchorId;
 		private bool _suppressSelectionRefresh;
 
@@ -37,6 +40,8 @@ namespace FindIt.Systems
 
 		private void CacheMultiSelectSupport(ToolBaseSystem tool)
 		{
+			UnsubscribeFromSelectionChanges();
+
 			_multiSelectTool = tool;
 			_selectMethod = null;
 			_deselectMethod = null;
@@ -81,6 +86,8 @@ namespace FindIt.Systems
 				_getSelectedMethod = getSelected;
 
 				Mod.Log.Info($"[FindIt] Multi-select enabled for tool '{tool.toolID}'.");
+
+				SubscribeToSelectionChanges(tool);
 			}
 			catch (Exception ex)
 			{
@@ -90,6 +97,51 @@ namespace FindIt.Systems
 
 				Mod.Log.Error(ex, "Failed to resolve multi-select contract for the active tool.");
 			}
+		}
+
+		private void SubscribeToSelectionChanges(ToolBaseSystem tool)
+		{
+			var selectionChanged = tool.GetType()
+				.GetEvent(SelectionChangedEventName, BindingFlags.Public | BindingFlags.Instance);
+
+			if (selectionChanged is null)
+			{
+				return;
+			}
+
+			if (selectionChanged.EventHandlerType != typeof(Action))
+			{
+				Mod.Log.Info(
+					$"[FindIt] Tool '{tool.toolID}' has {SelectionChangedEventName} as " +
+					$"{selectionChanged.EventHandlerType}; Find It only listens to an Action.");
+
+				return;
+			}
+
+			selectionChanged.AddEventHandler(tool, (Action)RefreshSelectionBinding);
+			_selectionChangedEvent = selectionChanged;
+
+			Mod.Log.Info(
+				$"[FindIt] Tool '{tool.toolID}' raises {SelectionChangedEventName}; the highlight follows it.");
+		}
+
+		private void UnsubscribeFromSelectionChanges()
+		{
+			if (_selectionChangedEvent is null)
+			{
+				return;
+			}
+
+			try
+			{
+				_selectionChangedEvent.RemoveEventHandler(_multiSelectTool, (Action)RefreshSelectionBinding);
+			}
+			catch (Exception ex)
+			{
+				Mod.Log.Error(ex, $"Multi-select: unsubscribing from {SelectionChangedEventName} failed.");
+			}
+
+			_selectionChangedEvent = null;
 		}
 
 		internal void OnPrefabClicked(int id)

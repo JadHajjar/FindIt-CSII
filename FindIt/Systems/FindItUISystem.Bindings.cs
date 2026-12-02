@@ -95,7 +95,11 @@ namespace FindIt.Systems
 
 			if (activatePrefab && Mod.Settings.SelectPrefabOnOpen)
 			{
-				TryActivatePrefabTool(_ActivePrefabId);
+				// Activating the last prefab would change a multi-select tool's selection, or switch tools.
+				if (!ActiveToolSupportsMultiSelect)
+				{
+					TryActivatePrefabTool(_ActivePrefabId);
+				}
 
 				var prefabs = FindItUtil.GetFilteredPrefabs();
 				var columns = GridUtil.GetCurrentColumnCount();

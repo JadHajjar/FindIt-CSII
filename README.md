@@ -106,6 +106,16 @@ public void SelectPrefab(PrefabBase prefab) => SelectTreePrefab(prefab);
 public void DeselectPrefab(PrefabBase prefab) => UnselectTreePrefab(prefab);
 ```
 
+Find It highlights only the prefabs `GetSelectedPrefabs()` returns.
+
+If your tool's selection can also change from its own UI, you can add this event and raise it on the main thread after each change. Find It then updates its highlight.
+
+```csharp
+public event Action SelectedPrefabsChanged;
+```
+
+Opening Find It over your tool leaves its selection as it is.
+
 ---
 
 ## For Asset Creators
