@@ -118,6 +118,7 @@
   "Tooltip.LABEL[FindIt.Networks_Paths]": "Chemins",
   "Tooltip.LABEL[FindIt.Networks_Stops]": "Arrêts de transport",
   "Tooltip.LABEL[FindIt.Networks_Pillars]": "Piliers de pont",
+  "Tooltip.LABEL[FindIt.Networks_Fences]": "Barrières",
   "Tooltip.LABEL[FindIt.Networks_Lanes]": "Réseaux de Lignes & Barrières",
   "Tooltip.LABEL[FindIt.Trees_Trees]": "Arbres",
   "Tooltip.LABEL[FindIt.Trees_Shrubs]": "Arbustes et Buissons",
