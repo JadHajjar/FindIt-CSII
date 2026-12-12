@@ -527,6 +527,16 @@ namespace FindIt.Systems
 						}
 					}
 
+					// A random asset whose linked prefabs are all missing (e.g. they ship in an asset the user lacks) places nothing.
+					if (prefabIndex.SubCategory is not PrefabSubCategory.Networks_Pillars
+						&& EntityManager.HasComponent<PlaceholderObjectData>(entity)
+						&& !HasLinkedPrefabs(entity))
+					{
+						Mod.Log.Debug($"\t\tSkipped random asset without linked prefabs: {prefabName}");
+
+						return;
+					}
+
 					AddPrefab(prefab, prefabName, entity, prefabIndex, oldIndex);
 				}
 				else
@@ -538,6 +548,24 @@ namespace FindIt.Systems
 			{
 				Mod.Log.Error(ex, $"Prefab indexing failed for prefab '{prefabName ?? entity.ToString()}'" + (string.IsNullOrEmpty(prefabIndex?.PdxModsId) ? "" : $" (Pdx Mods ID: {prefabIndex.PdxModsId})"));
 			}
+		}
+
+		private bool HasLinkedPrefabs(Entity entity)
+		{
+			if (!EntityManager.TryGetBuffer<PlaceholderObjectElement>(entity, true, out var elements))
+			{
+				return false;
+			}
+
+			for (var i = 0; i < elements.Length; i++)
+			{
+				if (_prefabSystem.TryGetPrefab<PrefabBase>(elements[i].m_Object, out _))
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		private void AddPrefab(

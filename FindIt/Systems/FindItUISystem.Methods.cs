@@ -57,9 +57,7 @@ namespace FindIt.Systems
 
 				if (prefab.IsRandom && prefab.RandomPrefabBases != null)
 				{
-					prefab.RandomPrefabThumbnails ??= prefab.RandomPrefabBases
-						.Select(x => x is null ? null : GetThumbnail(prefab, x))
-						.ToArray();
+					prefab.RandomPrefabThumbnails ??= GetRandomThumbnails(prefab);
 				}
 				else
 				{
@@ -70,6 +68,25 @@ namespace FindIt.Systems
 			}
 
 			return uiEntries.ToArray();
+		}
+
+		private string[] GetRandomThumbnails(PrefabIndexBase prefabIndex)
+		{
+			var thumbnails = prefabIndex.RandomPrefabBases
+				.Where(x => x is not null)
+				.Select(x => GetThumbnail(prefabIndex, x))
+				.ToArray();
+
+			if (thumbnails.Length > 0)
+			{
+				return thumbnails;
+			}
+
+			// A placeholder whose variants are all missing (e.g. they ship in an asset the user lacks)
+			// has nothing to render a thumbnail from, so use its own icon or the category icon.
+			var icon = ImageSystem.GetIcon(prefabIndex.Prefab);
+
+			return new[] { string.IsNullOrEmpty(icon) ? prefabIndex.FallbackThumbnail : icon };
 		}
 
 		private string GetThumbnail(PrefabIndexBase prefabIndex, PrefabBase prefab)

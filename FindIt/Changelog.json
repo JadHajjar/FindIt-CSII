@@ -1,6 +1,19 @@
 [
   {
     "Stable": true,
+    "Version": "2.0.3",
+    "Date": "2026-12-12",
+    "ChangeGroups": [
+      {
+        "Name": "Changes",
+        "Changes": [
+          "Fixed a crash related to random prefabs without linked assets."
+        ]
+      }
+    ]
+  },
+  {
+    "Stable": true,
     "Version": "2.0.2",
     "Date": "2026-12-02",
     "ChangeGroups": [
